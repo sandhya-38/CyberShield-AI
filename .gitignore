@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+
+# Django
+db.sqlite3
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+logs/
+packet_capture/traffic_logs/
+
+# VS Code
+.vscode/
+
+# Python cache
+*.egg-info/
+.pytest_cache/
+
+# Model files (optional if very large)
+*.pkl

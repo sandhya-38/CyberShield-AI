@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>🚨 Security Alerts</h1>
+
+<div class="card">
+
+<table>
+
+<tr>
+    <th>Time</th>
+    <th>Attack Type</th>
+    <th>Source IP</th>
+    <th>Severity</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+    <td>{{ alert.detected_at }}</td>
+    <td>{{ alert.attack_type }}</td>
+    <td>{{ alert.source_ip }}</td>
+    <td>{{ alert.severity }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="4">No Alerts Found</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

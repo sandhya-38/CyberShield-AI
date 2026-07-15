@@ -1,0 +1,16 @@
+packet_length,has_tcp,has_udp,has_icmp,attack
+60,1,0,0,Normal
+70,1,0,0,Normal
+65,1,0,0,Normal
+120,1,0,0,Port Scan
+130,1,0,0,Port Scan
+500,1,0,0,DDoS
+600,1,0,0,DDoS
+80,1,0,0,Brute Force
+90,1,0,0,Brute Force
+55,0,1,0,Normal
+75,0,1,0,Normal
+100,0,0,1,Normal
+700,1,0,0,DDoS
+125,1,0,0,Port Scan
+85,1,0,0,Brute Force

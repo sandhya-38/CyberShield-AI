@@ -1,0 +1,253 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1>🛡 CyberShield Security Dashboard</h1>
+
+<br>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>🖥 Total Devices</h3>
+        <h1 id="devices">{{ total_devices }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>🚨 Active Alerts</h3>
+        <h1 id="alerts">{{ total_alerts }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>📜 Attack Logs</h3>
+        <h1 id="logs">{{ total_logs }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>🌐 Network Status</h3>
+        <h1 style="color:green;">ONLINE</h1>
+    </div>
+
+</div>
+
+<br><br>
+
+<h2>🚨 Recent Security Alerts</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Attack Type</th>
+            <th>Source IP</th>
+            <th>Severity</th>
+            <th>Detected Time</th>
+        </tr>
+
+    </thead>
+
+    <tbody id="alertTable">
+
+    {% for alert in alerts %}
+
+        <tr>
+            <td>{{ alert.attack_type }}</td>
+            <td>{{ alert.source_ip }}</td>
+            <td>{{ alert.severity }}</td>
+            <td>{{ alert.detected_at }}</td>
+        </tr>
+
+    {% empty %}
+
+        <tr>
+            <td colspan="4">No Alerts Found</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<br><br>
+
+<div style="display:flex;gap:30px;flex-wrap:wrap;">
+
+    <div class="card" style="width:450px;">
+
+        <h2>📊 Attack Distribution</h2>
+
+        <canvas id="attackChart"></canvas>
+
+    </div>
+
+    <div class="card" style="flex:1;">
+
+        <h2>📈 Network Traffic</h2>
+
+        <canvas id="trafficChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+// ============================
+// Attack Pie Chart
+// ============================
+
+const attackCtx = document.getElementById("attackChart");
+
+const attackChart = new Chart(attackCtx,{
+
+    type:"pie",
+
+    data:{
+
+        labels: {{ attack_labels|safe }},
+
+        datasets:[{
+
+            label:"Attack Count",
+
+            data: {{ attack_values|safe }},
+
+            borderWidth:1
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true
+
+    }
+
+});
+
+
+// ============================
+// Network Traffic Chart
+// ============================
+
+const trafficCtx = document.getElementById("trafficChart");
+
+const trafficChart = new Chart(trafficCtx,{
+
+    type:"line",
+
+    data:{
+
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+
+        datasets:[{
+
+            label:"Network Packets",
+
+            data: {{ traffic_data|safe }},
+
+            borderWidth:2,
+
+            fill:false
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true
+
+    }
+
+});
+
+
+// ============================
+// Live Dashboard Update
+// ============================
+
+function loadDashboard(){
+
+fetch("/dashboard-data/")
+
+.then(response => response.json())
+
+.then(data => {
+
+    // Cards
+
+    document.getElementById("devices").innerHTML = data.devices;
+
+    document.getElementById("alerts").innerHTML = data.alerts;
+
+    document.getElementById("logs").innerHTML = data.logs;
+
+
+    // Alert Table
+
+    let rows = "";
+
+    if(data.latest_alerts.length===0){
+
+        rows += `
+        <tr>
+            <td colspan="4" align="center">
+            No Alerts Found
+            </td>
+        </tr>
+        `;
+
+    }
+
+    else{
+
+        data.latest_alerts.forEach(function(alert){
+
+            rows += `
+            <tr>
+                <td>${alert.attack}</td>
+                <td>${alert.ip}</td>
+                <td>${alert.severity}</td>
+                <td>${alert.time}</td>
+            </tr>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("alertTable").innerHTML = rows;
+
+
+    // ==========================
+    // Update Pie Chart
+    // ==========================
+
+    attackChart.data.labels = data.attack_labels;
+
+    attackChart.data.datasets[0].data = data.attack_values;
+
+    attackChart.update();
+
+})
+
+.catch(error => console.log(error));
+
+}
+
+// First Load
+
+loadDashboard();
+
+// Auto Refresh Every 3 Seconds
+
+setInterval(loadDashboard,3000);
+
+</script>
+
+{% endblock %}

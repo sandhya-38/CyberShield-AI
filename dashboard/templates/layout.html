@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield-AI</title>
+
+    {% load static %}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#eef2f7;
+        }
+
+        /* ================= Sidebar ================= */
+
+        .sidebar{
+            position:fixed;
+            left:0;
+            top:0;
+            width:260px;
+            height:100vh;
+            background:#1e293b;
+            color:white;
+            overflow-y:auto;
+        }
+
+        .logo{
+            padding:25px;
+            text-align:center;
+            font-size:24px;
+            font-weight:bold;
+            color:#00d4ff;
+            border-bottom:1px solid #334155;
+        }
+
+        .sidebar ul{
+            list-style:none;
+            padding:0;
+        }
+
+        .sidebar ul li{
+            border-bottom:1px solid #334155;
+        }
+
+        .sidebar ul li a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:18px 25px;
+            transition:0.3s;
+        }
+
+        .sidebar ul li a:hover{
+            background:#2563eb;
+        }
+
+        /* ================= Main ================= */
+
+        .main{
+            margin-left:260px;
+            min-height:100vh;
+        }
+
+        .header{
+            background:white;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,.1);
+        }
+
+        .header h2{
+            color:#1e293b;
+        }
+
+        .admin{
+            color:#2563eb;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .content{
+            padding:30px;
+        }
+
+        /* ================= Dashboard Cards ================= */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            box-shadow:0 2px 10px rgba(0,0,0,.1);
+        }
+
+        .card h3{
+            color:#555;
+            margin-bottom:10px;
+        }
+
+        .card h1{
+            color:#2563eb;
+        }
+
+        /* ================= Tables ================= */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 2px 10px rgba(0,0,0,.1);
+        }
+
+        table th{
+            background:#2563eb;
+            color:white;
+            padding:12px;
+        }
+
+        table td{
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        /* ================= Canvas ================= */
+
+        canvas{
+            width:100% !important;
+            height:350px !important;
+        }
+
+        h1,h2{
+            color:#1e293b;
+            margin-bottom:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= Sidebar ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        🛡 CyberShield-AI
+
+    </div>
+
+    <ul>
+
+        <li><a href="/dashboard/">🏠 Dashboard</a></li>
+
+        <li><a href="/network/">🌐 Network Monitor</a></li>
+
+        <li><a href="/ai-detection/">🤖 AI Detection</a></li>
+
+        <li><a href="/alerts/">🚨 Alerts</a></li>
+
+        <li><a href="/reports/">📄 Reports</a></li>
+
+        <li><a href="/admin/">👨‍💼 Admin Panel</a></li>
+
+        <li><a href="/">🚪 Logout</a></li>
+
+    </ul>
+
+</div>
+
+<!-- ================= Main ================= -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h2>CyberShield Security Operations Center</h2>
+
+        <div class="admin">
+
+            👤 Administrator
+
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

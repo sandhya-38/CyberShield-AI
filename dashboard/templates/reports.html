@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h1>📄 Security Reports</h1>
+
+<div class="card" style="padding:20px;">
+
+    <div style="margin-bottom:20px;">
+
+    <a href="/download-report/"
+       style="background:#2563eb;
+              color:white;
+              padding:12px 20px;
+              text-decoration:none;
+              border-radius:5px;">
+
+        📄 Download PDF Report
+
+    </a>
+
+</div>
+
+<table style="width:100%; border-collapse:collapse;">
+
+<tr style="background:#2563eb;color:white;">
+    <th>Time</th>
+    <th>Attack</th>
+    <th>Source IP</th>
+    <th>Destination IP</th>
+    <th>Protocol</th>
+    <th>Status</th>
+</tr>
+
+{% for log in attack_logs %}
+
+<tr>
+    <td>{{ log.timestamp }}</td>
+    <td>{{ log.attack_name }}</td>
+    <td>{{ log.source_ip }}</td>
+    <td>{{ log.destination_ip }}</td>
+    <td>{{ log.protocol }}</td>
+    <td>{{ log.status }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="6" style="text-align:center;padding:20px;">
+        No Reports Available
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
