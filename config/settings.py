@@ -139,3 +139,13 @@ EMAIL_HOST_USER = "sandhyabaskar3826@gmail.com"
 EMAIL_HOST_PASSWORD = "sandhya3826"
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+import os
+
+STATIC_URL = "/static/"
+
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "static"),
+]
