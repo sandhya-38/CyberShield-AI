@@ -23,7 +23,7 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
-    "127.0.0.1","localhost", "cybershield-ai-zhk6.onrender.com"
+    "127.0.0.1,localhost,cybershield-ai-zhk6.onrender.com"
 ).split(",")
 
 # -------------------------------------------------
@@ -150,7 +150,14 @@ STATICFILES_DIRS = [
     BASE_DIR / "dashboard" / "static",
 ]
 
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # -------------------------------------------------
 # Email Configuration
