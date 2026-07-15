@@ -23,7 +23,7 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
-    "127.0.0.1,localhost,.onrender.com"
+    "127.0.0.1","localhost", "cybershield-ai-zhk6.onrender.com"
 ).split(",")
 
 # -------------------------------------------------
